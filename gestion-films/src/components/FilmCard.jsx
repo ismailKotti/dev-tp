@@ -1,4 +1,4 @@
-function FilmCard({ film, onDelete, onFavorite }) {
+function FilmCard({ film, onDelete, onFavorite, onEdit }) {
   return (
     <article className="film-card">
       {film.image && (
@@ -18,6 +18,14 @@ function FilmCard({ film, onDelete, onFavorite }) {
         <p className="film-description">{film.description}</p>
 
         <div className="film-card-actions">
+          <button
+            className="edit-button"
+            type="button"
+            onClick={() => onEdit && onEdit(film)}
+          >
+            Modifier
+          </button>
+
           <button
             className="favorite-button"
             type="button"

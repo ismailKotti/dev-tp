@@ -11,8 +11,17 @@ const EMPTY_FORM = {
   description: '',
 }
 
-function FilmForm({ onSubmit, onCancel }) {
-  const [formData, setFormData] = useState(EMPTY_FORM)
+function FilmForm({
+  onSubmit,
+  onCancel,
+  initialFilm = EMPTY_FORM,
+  submitLabel = 'Ajouter le film',
+}) {
+  const [formData, setFormData] = useState(() => ({
+    ...EMPTY_FORM,
+    ...initialFilm,
+    year: initialFilm.year || '',
+  }))
   const [error, setError] = useState('')
 
   function handleChange(e) {
@@ -125,12 +134,12 @@ function FilmForm({ onSubmit, onCancel }) {
       </div>
 
       <div className="film-form-group">
-        <label htmlFor="image">Affiche du film (URL, optionnel)</label>
+        <label htmlFor="image">Affiche du film (URL ou chemin, optionnel)</label>
         <input
           id="image"
           name="image"
-          type="url"
-          placeholder="https://exemple.com/affiche.jpg"
+          type="text"
+          placeholder="URL ou chemin de l'affiche"
           value={formData.image}
           onChange={handleChange}
         />
@@ -151,7 +160,7 @@ function FilmForm({ onSubmit, onCancel }) {
 
       <div className="film-form-actions">
         <button type="submit" className="film-form-submit">
-          Ajouter le film
+          {submitLabel}
         </button>
 
         {onCancel && (
