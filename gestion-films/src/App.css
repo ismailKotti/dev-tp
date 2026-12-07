@@ -9,6 +9,31 @@
   font-size: clamp(28px, 4vw, 40px);
 }
 
+.film-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.film-filters label {
+  display: grid;
+  gap: 6px;
+  color: #393346;
+  font-size: 14px;
+}
+
+.film-filters input,
+.film-filters select {
+  min-width: 220px;
+  border: 1px solid #d8d1e2;
+  border-radius: 7px;
+  padding: 9px 10px;
+  background: #fff;
+  color: #282239;
+  font: inherit;
+}
+
 .films-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
