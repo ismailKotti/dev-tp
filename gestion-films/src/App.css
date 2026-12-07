@@ -118,9 +118,18 @@
   color: #fff;
 }
 
+.edit-button {
+  background: #e8e1f4;
+  color: #473d55;
+}
+
 .favorite-button:hover,
 .home-btn:hover {
   background: #6031ae;
+}
+
+.edit-button:hover {
+  background: #dcd1ed;
 }
 
 .delete-button {

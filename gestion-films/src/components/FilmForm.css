@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .add-film-section {
   max-width: 500px;
   margin: 0 auto;
@@ -5,6 +6,18 @@
 
 .add-film-section h1 {
   margin-bottom: 20px;
+=======
+.add-film-section,
+.edit-film-section {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.add-film-section > h1,
+.edit-film-section > h1 {
+  margin: 12px 0 24px;
+  font-size: clamp(26px, 4vw, 36px);
+>>>>>>> 41937b384e33011239bb395d04998c6a8b917d5a
   text-align: center;
 }
 

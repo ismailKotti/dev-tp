@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import Home from './pages/Home'
 import FilmList from './pages/FilmList'
 import AddFilm from './pages/AddFilm'
+import EditFilm from './pages/EditFilm'
 import avatarPoster from './assets/avatar.jpg'
 import jokerPoster from './assets/joker.jpg'
 import titanicPoster from './assets/titanic.jpg'
@@ -65,10 +66,28 @@ function getInitialFilms() {
 }
 
 function App() {
+<<<<<<< HEAD
   const [activePage, setActivePage] = useState(
     localStorage.getItem('activePage') || 'accueil'
   )
   const [films, setFilms] = useState(getInitialFilms)
+=======
+  const [activePage, setActivePage] = useState(() => {
+    const savedPage = localStorage.getItem('activePage')
+    return VALID_PAGES.includes(savedPage) ? savedPage : 'accueil'
+  })
+
+  const [films, setFilms] = useState(() => {
+    try {
+      const savedFilms = localStorage.getItem('films')
+      const parsedFilms = savedFilms ? JSON.parse(savedFilms) : null
+      return Array.isArray(parsedFilms) ? parsedFilms : initialFilms
+    } catch {
+      return initialFilms
+    }
+  })
+  const [filmEdite, setFilmEdite] = useState(null)
+>>>>>>> 41937b384e33011239bb395d04998c6a8b917d5a
 
   useEffect(() => {
     localStorage.setItem('activePage', activePage)
@@ -89,6 +108,21 @@ function App() {
 
   function supprimerFilm(id) {
     setFilms(films.filter((film) => film.id !== id))
+  }
+
+  function ouvrirEdition(film) {
+    setFilmEdite(film)
+    setActivePage('modifier')
+  }
+
+  function modifierFilm(filmModifie) {
+    setFilms(
+      films.map((film) => (
+        film.id === filmModifie.id ? filmModifie : film
+      ))
+    )
+    setFilmEdite(null)
+    setActivePage('films')
   }
 
   function favorisFilm(id) {
@@ -116,11 +150,20 @@ function App() {
             films={films}
             onDelete={supprimerFilm}
             onFavorite={favorisFilm}
+            onEdit={ouvrirEdition}
           />
         )}
 
         {activePage === 'ajouter' && (
           <AddFilm onAddFilm={ajouterFilm} setActivePage={setActivePage} />
+        )}
+
+        {activePage === 'modifier' && filmEdite && (
+          <EditFilm
+            film={filmEdite}
+            onEditFilm={modifierFilm}
+            setActivePage={setActivePage}
+          />
         )}
 
         {activePage === 'favoris' && (
@@ -129,6 +172,7 @@ function App() {
             films={favoriteFilms}
             onDelete={supprimerFilm}
             onFavorite={favorisFilm}
+            onEdit={ouvrirEdition}
             emptyMessage="Aucun film dans vos favoris."
           />
         )}

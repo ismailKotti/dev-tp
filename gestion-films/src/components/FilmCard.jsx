@@ -1,6 +1,12 @@
+<<<<<<< HEAD
 function FilmCard({ film, onDelete, onFavorite }) {
   const cardContent = (
     <>
+=======
+function FilmCard({ film, onDelete, onFavorite, onEdit }) {
+  return (
+    <article className="film-card">
+>>>>>>> 41937b384e33011239bb395d04998c6a8b917d5a
       {film.image && (
         <img
           className="film-poster"
@@ -20,6 +26,7 @@ function FilmCard({ film, onDelete, onFavorite }) {
     </>
   )
 
+<<<<<<< HEAD
   return (
     <article className="film-card">
       {film.videoUrl ? (
@@ -34,6 +41,24 @@ function FilmCard({ film, onDelete, onFavorite }) {
       ) : (
         cardContent
       )}
+=======
+        <div className="film-card-actions">
+          <button
+            className="edit-button"
+            type="button"
+            onClick={() => onEdit && onEdit(film)}
+          >
+            Modifier
+          </button>
+
+          <button
+            className="favorite-button"
+            type="button"
+            onClick={() => onFavorite && onFavorite(film.id)}
+          >
+            {film.favorite ? '❤️ Favori' : '🤍 Favoris'}
+          </button>
+>>>>>>> 41937b384e33011239bb395d04998c6a8b917d5a
 
       <div className="film-card-actions">
         <button
