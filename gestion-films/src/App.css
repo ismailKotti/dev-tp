@@ -56,6 +56,12 @@
   box-shadow: 0 8px 20px rgb(34 24 54 / 13%);
 }
 
+.film-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
 .film-poster {
   display: block;
   width: 100%;
@@ -65,7 +71,7 @@
 }
 
 .film-card-content {
-  padding: 16px;
+  padding: 16px 16px 8px;
 }
 
 .film-card-content h2 {
@@ -92,7 +98,7 @@
 .film-card-actions {
   display: flex;
   gap: 8px;
-  margin-top: 16px;
+  padding: 8px 16px 16px;
 }
 
 .film-card-actions button,

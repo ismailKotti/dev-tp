@@ -1,45 +1,28 @@
 .add-film-section {
-  max-width: 580px;
+  max-width: 500px;
   margin: 0 auto;
 }
 
-.add-film-section > h1 {
-  margin: 12px 0 24px;
-  font-size: clamp(26px, 4vw, 36px);
+.add-film-section h1 {
+  margin-bottom: 20px;
   text-align: center;
 }
 
 .film-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 24px;
-  background: #ffffff;
+  gap: 15px;
+  padding: 20px;
+  background-color: #ffffff;
   border: 1px solid #e8e3f0;
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgb(34 24 54 / 8%);
+  border-radius: 10px;
   text-align: left;
-}
-
-.film-form-error {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: 7px;
-  background: #fdecec;
-  color: #b42318;
-  font-size: 14px;
-}
-
-.film-form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
 }
 
 .film-form-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .film-form-group label {
@@ -50,74 +33,32 @@
 
 .film-form-group input,
 .film-form-group textarea {
-  width: 100%;
-  padding: 10px 12px;
+  padding: 10px;
   border: 1px solid #d7cfe6;
-  border-radius: 7px;
+  border-radius: 6px;
   font-family: inherit;
   font-size: 15px;
-  color: #282239;
-  background: #ffffff;
 }
 
-.film-form-group input:focus,
-.film-form-group textarea:focus {
-  outline: none;
-  border-color: #7542c8;
-  box-shadow: 0 0 0 3px rgb(117 66 200 / 15%);
-}
-
-.film-form-group textarea {
-  resize: vertical;
-}
-
-.film-form-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 6px;
-}
-
-.film-form-submit,
-.film-form-cancel {
-  border: 0;
-  border-radius: 7px;
-  padding: 11px 18px;
-  font: inherit;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 150ms ease;
+.film-form-preview {
+  width: 80px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-top: 5px;
 }
 
 .film-form-submit {
-  flex: 1;
-  background: #7542c8;
+  background-color: #7542c8;
   color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 .film-form-submit:hover {
-  background: #6031ae;
-}
-
-.film-form-cancel {
-  background: #f0edf4;
-  color: #473d55;
-}
-
-.film-form-cancel:hover {
-  background: #e3ddeb;
-}
-
-@media (max-width: 600px) {
-  .film-form {
-    padding: 18px;
-  }
-
-  .film-form-row {
-    grid-template-columns: 1fr;
-  }
-
-  .film-form-actions {
-    flex-direction: column;
-  }
+  background-color: #6031ae;
 }

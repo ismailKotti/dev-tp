@@ -1,6 +1,6 @@
 function FilmCard({ film, onDelete, onFavorite }) {
-  return (
-    <article className="film-card">
+  const cardContent = (
+    <>
       {film.image && (
         <img
           className="film-poster"
@@ -16,24 +16,41 @@ function FilmCard({ film, onDelete, onFavorite }) {
         <p><strong>Réalisateur :</strong> {film.director}</p>
         <p><strong>Durée :</strong> {film.duration}</p>
         <p className="film-description">{film.description}</p>
+      </div>
+    </>
+  )
 
-        <div className="film-card-actions">
-          <button
-            className="favorite-button"
-            type="button"
-            onClick={() => onFavorite && onFavorite(film.id)}
-          >
-            {film.favorite ? '❤️ Favori' : '🤍 Favoris'}
-          </button>
+  return (
+    <article className="film-card">
+      {film.videoUrl ? (
+        <a
+          className="film-card-link"
+          href={film.videoUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {cardContent}
+        </a>
+      ) : (
+        cardContent
+      )}
 
-          <button
-            className="delete-button"
-            type="button"
-            onClick={() => onDelete && onDelete(film.id)}
-          >
-            Supprimer
-          </button>
-        </div>
+      <div className="film-card-actions">
+        <button
+          className="favorite-button"
+          type="button"
+          onClick={() => onFavorite(film.id)}
+        >
+          {film.favorite ? '❤️ Favori' : '🤍 Favoris'}
+        </button>
+
+        <button
+          className="delete-button"
+          type="button"
+          onClick={() => onDelete(film.id)}
+        >
+          Supprimer
+        </button>
       </div>
     </article>
   )

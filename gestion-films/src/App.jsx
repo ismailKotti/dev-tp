@@ -18,6 +18,7 @@ const initialFilms = [
     duration: '2h 42min',
     description: 'Un humain découvre la planète Pandora.',
     image: avatarPoster,
+    videoUrl: 'https://www.egybest.co.in/titles/4812/hd-mtrgm-avatar-the-last-airbender-2024-mslsl', 
     favorite: false,
   },
   {
@@ -29,6 +30,7 @@ const initialFilms = [
     duration: '2h 02min',
     description: "L'histoire d'Arthur Fleck.",
     image: jokerPoster,
+    videoUrl: 'https://www.egybest.co.in/titles/88/hd-mtrgm-joker-2019-fylm',
     favorite: false,
   },
   {
@@ -40,27 +42,33 @@ const initialFilms = [
     duration: '3h 14min',
     description: "Une histoire d'amour à bord du Titanic.",
     image: titanicPoster,
+    videoUrl: 'https://www.egybest.co.in/watch/2882',
     favorite: false,
   },
 ]
 
-const VALID_PAGES = ['accueil', 'films', 'ajouter', 'favoris']
+function getInitialFilms() {
+  const saved = localStorage.getItem('films')
+  if (!saved) {
+    return initialFilms
+  }
+
+  const list = JSON.parse(saved)
+  for (let i = 0; i < list.length; i++) {
+    for (let j = 0; j < initialFilms.length; j++) {
+      if (list[i].id === initialFilms[j].id && initialFilms[j].videoUrl) {
+        list[i].videoUrl = initialFilms[j].videoUrl
+      }
+    }
+  }
+  return list
+}
 
 function App() {
-  const [activePage, setActivePage] = useState(() => {
-    const savedPage = localStorage.getItem('activePage')
-    return VALID_PAGES.includes(savedPage) ? savedPage : 'accueil'
-  })
-
-  const [films, setFilms] = useState(() => {
-    try {
-      const savedFilms = localStorage.getItem('films')
-      const parsedFilms = savedFilms ? JSON.parse(savedFilms) : null
-      return Array.isArray(parsedFilms) ? parsedFilms : initialFilms
-    } catch {
-      return initialFilms
-    }
-  })
+  const [activePage, setActivePage] = useState(
+    localStorage.getItem('activePage') || 'accueil'
+  )
+  const [films, setFilms] = useState(getInitialFilms)
 
   useEffect(() => {
     localStorage.setItem('activePage', activePage)
