@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import Navbar from './components/Navbar'
 import Home from './pages/Home'
 import FilmList from './pages/FilmList'
+import AddFilm from './pages/AddFilm'
 import avatarPoster from './assets/avatar.jpg'
 import jokerPoster from './assets/joker.jpg'
 import titanicPoster from './assets/titanic.jpg'
@@ -43,9 +44,40 @@ const initialFilms = [
   },
 ]
 
+const VALID_PAGES = ['accueil', 'films', 'ajouter', 'favoris']
+
 function App() {
-  const [activePage, setActivePage] = useState('accueil')
-  const [films, setFilms] = useState(initialFilms)
+  const [activePage, setActivePage] = useState(() => {
+    const savedPage = localStorage.getItem('activePage')
+    return VALID_PAGES.includes(savedPage) ? savedPage : 'accueil'
+  })
+
+  const [films, setFilms] = useState(() => {
+    try {
+      const savedFilms = localStorage.getItem('films')
+      const parsedFilms = savedFilms ? JSON.parse(savedFilms) : null
+      return Array.isArray(parsedFilms) ? parsedFilms : initialFilms
+    } catch {
+      return initialFilms
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem('activePage', activePage)
+  }, [activePage])
+
+  useEffect(() => {
+    localStorage.setItem('films', JSON.stringify(films))
+  }, [films])
+
+  function ajouterFilm(nouveauFilm) {
+    const filmAvecId = {
+      ...nouveauFilm,
+      id: Date.now(),
+      favorite: false,
+    }
+    setFilms([filmAvecId, ...films])
+  }
 
   function supprimerFilm(id) {
     setFilms(films.filter((film) => film.id !== id))
@@ -79,7 +111,9 @@ function App() {
           />
         )}
 
-        {activePage === 'ajouter' && <h1>Ajouter un film</h1>}
+        {activePage === 'ajouter' && (
+          <AddFilm onAddFilm={ajouterFilm} setActivePage={setActivePage} />
+        )}
 
         {activePage === 'favoris' && (
           <FilmList
