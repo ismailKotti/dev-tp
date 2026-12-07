@@ -1,34 +1,24 @@
 import { useState } from 'react'
 import './FilmForm.css'
 
-function FilmForm({ onSubmit }) {
-  const [title, setTitle] = useState('')
-  const [year, setYear] = useState('')
-  const [duration, setDuration] = useState('')
-  const [genre, setGenre] = useState('')
-  const [director, setDirector] = useState('')
-  const [image, setImage] = useState('')
-  const [videoUrl, setVideoUrl] = useState('')
-  const [description, setDescription] = useState('')
-
-<<<<<<< HEAD
-  function handleImageChange(e) {
-    const file = e.target.files[0]
-    if (!file) return
-=======
 function FilmForm({
   onSubmit,
   onCancel,
-  initialFilm = EMPTY_FORM,
+  initialFilm = {},
   submitLabel = 'Ajouter le film',
 }) {
-  const [formData, setFormData] = useState(() => ({
-    ...EMPTY_FORM,
-    ...initialFilm,
-    year: initialFilm.year || '',
-  }))
-  const [error, setError] = useState('')
->>>>>>> 41937b384e33011239bb395d04998c6a8b917d5a
+  const [title, setTitle] = useState(initialFilm.title || '')
+  const [year, setYear] = useState(initialFilm.year || '')
+  const [duration, setDuration] = useState(initialFilm.duration || '')
+  const [genre, setGenre] = useState(initialFilm.genre || '')
+  const [director, setDirector] = useState(initialFilm.director || '')
+  const [image, setImage] = useState(initialFilm.image || '')
+  const [videoUrl, setVideoUrl] = useState(initialFilm.videoUrl || '')
+  const [description, setDescription] = useState(initialFilm.description || '')
+
+  function handleImageChange(e) {
+    const file = e.target.files[0]
+    if (!file) return
 
     const reader = new FileReader()
     reader.onload = () => {
@@ -75,40 +65,16 @@ function FilmForm({
       </div>
 
       <div className="film-form-group">
-<<<<<<< HEAD
         <label>Année :</label>
         <input
           type="number"
           placeholder="Ex : 2010"
           value={year}
           onChange={(e) => setYear(e.target.value)}
-=======
-        <label htmlFor="image">Affiche du film (URL ou chemin, optionnel)</label>
-        <input
-          id="image"
-          name="image"
-          type="text"
-          placeholder="URL ou chemin de l'affiche"
-          value={formData.image}
-          onChange={handleChange}
-        />
-      </div>
-
-      <div className="film-form-group">
-        <label htmlFor="description">Description *</label>
-        <textarea
-          id="description"
-          name="description"
-          rows="4"
-          placeholder="Résumé du film..."
-          value={formData.description}
-          onChange={handleChange}
->>>>>>> 41937b384e33011239bb395d04998c6a8b917d5a
           required
         />
       </div>
 
-<<<<<<< HEAD
       <div className="film-form-group">
         <label>Durée :</label>
         <input
@@ -119,12 +85,6 @@ function FilmForm({
           required
         />
       </div>
-=======
-      <div className="film-form-actions">
-        <button type="submit" className="film-form-submit">
-          {submitLabel}
-        </button>
->>>>>>> 41937b384e33011239bb395d04998c6a8b917d5a
 
       <div className="film-form-group">
         <label>Genre :</label>
@@ -177,9 +137,21 @@ function FilmForm({
         />
       </div>
 
-      <button type="submit" className="film-form-submit">
-        Ajouter le film
-      </button>
+      <div className="film-form-actions">
+        <button type="submit" className="film-form-submit">
+          {submitLabel}
+        </button>
+
+        {onCancel && (
+          <button
+            type="button"
+            className="film-form-cancel"
+            onClick={onCancel}
+          >
+            Annuler
+          </button>
+        )}
+      </div>
     </form>
   )
 }

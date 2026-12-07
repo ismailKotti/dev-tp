@@ -66,31 +66,16 @@ function getInitialFilms() {
 }
 
 function App() {
-<<<<<<< HEAD
   const [activePage, setActivePage] = useState(
     localStorage.getItem('activePage') || 'accueil'
   )
   const [films, setFilms] = useState(getInitialFilms)
-=======
-  const [activePage, setActivePage] = useState(() => {
-    const savedPage = localStorage.getItem('activePage')
-    return VALID_PAGES.includes(savedPage) ? savedPage : 'accueil'
-  })
-
-  const [films, setFilms] = useState(() => {
-    try {
-      const savedFilms = localStorage.getItem('films')
-      const parsedFilms = savedFilms ? JSON.parse(savedFilms) : null
-      return Array.isArray(parsedFilms) ? parsedFilms : initialFilms
-    } catch {
-      return initialFilms
-    }
-  })
   const [filmEdite, setFilmEdite] = useState(null)
->>>>>>> 41937b384e33011239bb395d04998c6a8b917d5a
 
   useEffect(() => {
-    localStorage.setItem('activePage', activePage)
+    if (activePage !== 'modifier') {
+      localStorage.setItem('activePage', activePage)
+    }
   }, [activePage])
 
   useEffect(() => {
