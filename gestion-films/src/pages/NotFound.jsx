@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom'
-import './notfound.css'
 
 function NotFound() {
   return (
-    <section>
-      <h1>404</h1>
-      <p>oups! La page que vous recherchez n'existe pas.</p>
-      <Link to="/">Retour à l'acceuil</Link>
-      
+    <section className="not-found">
+      <h1>404 - Page introuvable</h1>
+      <p>Oups ! La page que vous recherchez n&apos;existe pas.</p>
+      <Link className="home-btn" to="/">
+        Retour à l&apos;accueil
+      </Link>
     </section>
   )
 }

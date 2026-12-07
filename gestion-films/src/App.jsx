@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react'
+import { Route, Routes } from 'react-router-dom'
 import './App.css'
 import Navbar from './components/Navbar'
 import Home from './pages/Home'
 import FilmList from './pages/FilmList'
+import FilmDetail from './pages/FilmDetail'
 import AddFilm from './pages/AddFilm'
 import EditFilm from './pages/EditFilm'
+import Favorites from './pages/Favorites'
+import NotFound from './pages/NotFound'
 import avatarPoster from './assets/avatar.jpg'
 import jokerPoster from './assets/joker.jpg'
 import titanicPoster from './assets/titanic.jpg'
@@ -19,7 +23,8 @@ const initialFilms = [
     duration: '2h 42min',
     description: 'Un humain découvre la planète Pandora.',
     image: avatarPoster,
-    videoUrl: 'https://www.egybest.co.in/titles/4812/hd-mtrgm-avatar-the-last-airbender-2024-mslsl', 
+    videoUrl:
+      'https://www.egybest.co.in/titles/4812/hd-mtrgm-avatar-the-last-airbender-2024-mslsl',
     favorite: false,
   },
   {
@@ -66,17 +71,7 @@ function getInitialFilms() {
 }
 
 function App() {
-  const [activePage, setActivePage] = useState(
-    localStorage.getItem('activePage') || 'accueil'
-  )
   const [films, setFilms] = useState(getInitialFilms)
-  const [filmEdite, setFilmEdite] = useState(null)
-
-  useEffect(() => {
-    if (activePage !== 'modifier') {
-      localStorage.setItem('activePage', activePage)
-    }
-  }, [activePage])
 
   useEffect(() => {
     localStorage.setItem('films', JSON.stringify(films))
@@ -95,19 +90,10 @@ function App() {
     setFilms(films.filter((film) => film.id !== id))
   }
 
-  function ouvrirEdition(film) {
-    setFilmEdite(film)
-    setActivePage('modifier')
-  }
-
   function modifierFilm(filmModifie) {
     setFilms(
-      films.map((film) => (
-        film.id === filmModifie.id ? filmModifie : film
-      ))
+      films.map((film) => (film.id === filmModifie.id ? filmModifie : film))
     )
-    setFilmEdite(null)
-    setActivePage('films')
   }
 
   function favorisFilm(id) {
@@ -121,46 +107,59 @@ function App() {
     )
   }
 
-  const favoriteFilms = films.filter((film) => film.favorite)
-
   return (
     <div>
-      <Navbar activePage={activePage} setActivePage={setActivePage} />
+      <Navbar />
 
       <main className="app-main">
-        {activePage === 'accueil' && <Home setActivePage={setActivePage} />}
+        <Routes>
+          <Route path="/" element={<Home />} />
 
-        {activePage === 'films' && (
-          <FilmList
-            films={films}
-            onDelete={supprimerFilm}
-            onFavorite={favorisFilm}
-            onEdit={ouvrirEdition}
+          <Route
+            path="/films"
+            element={
+              <FilmList
+                films={films}
+                onDelete={supprimerFilm}
+                onFavorite={favorisFilm}
+              />
+            }
           />
-        )}
 
-        {activePage === 'ajouter' && (
-          <AddFilm onAddFilm={ajouterFilm} setActivePage={setActivePage} />
-        )}
-
-        {activePage === 'modifier' && filmEdite && (
-          <EditFilm
-            film={filmEdite}
-            onEditFilm={modifierFilm}
-            setActivePage={setActivePage}
+          <Route
+            path="/films/ajouter"
+            element={<AddFilm onAddFilm={ajouterFilm} />}
           />
-        )}
 
-        {activePage === 'favoris' && (
-          <FilmList
-            title="Mes Favoris"
-            films={favoriteFilms}
-            onDelete={supprimerFilm}
-            onFavorite={favorisFilm}
-            onEdit={ouvrirEdition}
-            emptyMessage="Aucun film dans vos favoris."
+          <Route
+            path="/films/modifier/:id"
+            element={<EditFilm films={films} onEditFilm={modifierFilm} />}
           />
-        )}
+
+          <Route
+            path="/films/:id"
+            element={
+              <FilmDetail
+                films={films}
+                onDelete={supprimerFilm}
+                onFavorite={favorisFilm}
+              />
+            }
+          />
+
+          <Route
+            path="/favoris"
+            element={
+              <Favorites
+                films={films}
+                onDelete={supprimerFilm}
+                onFavorite={favorisFilm}
+              />
+            }
+          />
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
     </div>
   )

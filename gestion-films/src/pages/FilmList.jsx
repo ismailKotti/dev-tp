@@ -5,7 +5,6 @@ function FilmList({
   films = [],
   onDelete,
   onFavorite,
-  onEdit,
   title = 'Ma Bibliothèque de Films',
   emptyMessage = 'Aucun film à afficher.',
 }) {
@@ -79,7 +78,6 @@ function FilmList({
               film={film}
               onDelete={onDelete}
               onFavorite={onFavorite}
-              onEdit={onEdit}
             />
           ))}
         </div>

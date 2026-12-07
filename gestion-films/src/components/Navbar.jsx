@@ -1,44 +1,36 @@
+import { Link, NavLink } from 'react-router-dom'
 import './Navbar.css'
 
-const links = [
-  { id: 'accueil', label: 'Accueil' },
-  { id: 'films', label: 'Films' },
-  { id: 'ajouter', label: 'Ajouter' },
-  { id: 'favoris', label: 'Favoris' },
-]
-
-function Navbar({ activePage = 'accueil', setActivePage }) {
-  function handleClick(e, page) {
-    e.preventDefault()
-    if (setActivePage) {
-      setActivePage(page)
-    }
-  }
-
+function Navbar() {
   return (
     <nav className="navbar">
       <ul className="navbar-links">
-        {links.map((link) => (
-          <li key={link.id}>
-            <a
-              href={`#${link.id}`}
-              className={activePage === link.id ? 'active' : ''}
-              onClick={(e) => handleClick(e, link.id)}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))}
+        <li>
+          <NavLink to="/" end>
+            Accueil
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/films" end>
+            Films
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/films/ajouter">
+            Ajouter
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/favoris">
+            Favoris
+          </NavLink>
+        </li>
       </ul>
 
-      <a
-        href="#accueil"
-        className="navbar-logo"
-        onClick={(e) => handleClick(e, 'accueil')}
-      >
+      <Link to="/" className="navbar-logo">
         <span>🎬</span>
         <span>Gestion Films</span>
-      </a>
+      </Link>
     </nav>
   )
 }

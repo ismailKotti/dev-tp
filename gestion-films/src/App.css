@@ -114,6 +114,8 @@
 
 .favorite-button,
 .home-btn {
+  display: inline-block;
+  text-decoration: none;
   background: #7542c8;
   color: #fff;
 }
@@ -141,7 +143,95 @@
   background: #e3ddeb;
 }
 
+.video-link {
+  display: inline-block;
+  margin: 4px 16px 8px;
+  color: #7542c8;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.video-link:hover {
+  text-decoration: underline;
+}
+
+.film-detail {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid #e8e3f0;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: left;
+}
+
+.film-detail-poster {
+  width: 280px;
+  max-width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.film-detail-info {
+  flex: 1;
+}
+
+.film-detail-info h1 {
+  margin: 0 0 16px;
+}
+
+.film-detail-info p {
+  margin: 8px 0;
+  color: #625c6b;
+}
+
+.film-detail-description {
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+.film-detail-info .video-link {
+  margin: 12px 0 0;
+}
+
+.film-detail-info .film-card-actions {
+  padding: 16px 0;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: #7542c8;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.film-not-found,
+.not-found {
+  text-align: center;
+  padding: 48px 16px;
+}
+
+.film-not-found p,
+.not-found p {
+  margin: 12px 0 24px;
+  color: #625c6b;
+}
+
 @media (max-width: 600px) {
+  .film-detail {
+    flex-direction: column;
+  }
+
+  .film-detail-poster {
+    width: 100%;
+  }
   .app-main {
     padding: 20px 16px 36px;
   }
