@@ -6,13 +6,13 @@ function FilmCard({ film, onDelete, onFavorite }) {
   return (
     <article className="film-card">
       <Link className="film-card-link" to={`/films/${film.id}`}>
-        {film.image && (
+        {film.image ? (
           <img
             className="film-poster"
             src={film.image}
             alt={`Affiche du film ${film.title}`}
           />
-        )}
+        ) : null}
 
         <div className="film-card-content">
           <h2>{film.title}</h2>
@@ -31,7 +31,7 @@ function FilmCard({ film, onDelete, onFavorite }) {
           target="_blank"
           rel="noreferrer"
         >
-          ▶ Voir le film
+          Voir le film
         </a>
       )}
 

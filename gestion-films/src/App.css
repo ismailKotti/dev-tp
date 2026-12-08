@@ -64,9 +64,12 @@
 
 .film-poster {
   display: block;
-  width: 100%;
+  width: min(100%, 220px);
+  margin: 16px auto 0;
   aspect-ratio: 2 / 3;
   object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
   background: #eeeaf4;
 }
 
@@ -144,16 +147,32 @@
 }
 
 .video-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   margin: 4px 16px 8px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #f0eafa;
   color: #7542c8;
   font-size: 14px;
   font-weight: bold;
   text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.video-link::before {
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid currentColor;
+  content: '';
 }
 
 .video-link:hover {
-  text-decoration: underline;
+  background: #7542c8;
+  color: #fff;
 }
 
 .film-detail {
