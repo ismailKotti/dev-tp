@@ -7,11 +7,12 @@
   min-height: 360px;
   margin: 36px auto;
   padding: 36px;
-  border: 1px solid #e8e3f0;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 4px 16px rgb(34 24 54 / 7%);
+  border: 1px solid rgb(191 219 254 / 80%);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff 60%, var(--theme-primary-soft));
+  box-shadow: 0 16px 40px rgb(37 99 235 / 12%);
   text-align: left;
+  animation: home-enter 480ms ease both;
 }
 
 .home-content {
@@ -34,6 +35,32 @@
 .home-illustration {
   width: min(32%, 260px);
   height: auto;
+  animation: float-illustration 3s ease-in-out infinite;
+}
+
+@keyframes home-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-illustration {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home,
+  .film-card,
+  .film-detail,
+  .home-illustration {
+    animation: none;
+  }
 }
 
 @media (max-width: 650px) {

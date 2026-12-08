@@ -1,7 +1,12 @@
 :root {
+  --theme-primary: #2563eb;
+  --theme-primary-dark: #1d4ed8;
+  --theme-primary-light: #dbeafe;
+  --theme-primary-soft: #eff6ff;
+  --page-background: #f4f7fb;
   font-family: Arial, Helvetica, sans-serif;
   color: #282239;
-  background: #f7f5fa;
+  background: var(--page-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -16,10 +21,31 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  background:
+    radial-gradient(circle at 10% 10%, rgb(37 99 235 / 10%), transparent 28%),
+    radial-gradient(circle at 90% 20%, rgb(14 165 233 / 8%), transparent 24%),
+    var(--page-background);
 }
 
 button {
   font-family: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition: 180ms ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgb(37 99 235 / 25%);
+  outline-offset: 3px;
 }
 
 #root {

@@ -27,11 +27,18 @@
 .film-filters select {
   min-width: 220px;
   border: 1px solid #d8d1e2;
-  border-radius: 7px;
-  padding: 9px 10px;
+  border-radius: 10px;
+  padding: 11px 12px;
   background: #fff;
   color: #282239;
   font: inherit;
+}
+
+.film-filters input:focus,
+.film-filters select:focus {
+  border-color: var(--theme-primary);
+  box-shadow: 0 0 0 4px rgb(37 99 235 / 10%);
+  outline: none;
 }
 
 .films-list {
@@ -44,17 +51,25 @@
 .film-card {
   overflow: hidden;
   border: 1px solid #e8e3f0;
-  border-radius: 12px;
+  border-radius: 16px;
   background: #fff;
-  box-shadow: 0 4px 14px rgb(34 24 54 / 8%);
+  box-shadow: 0 8px 24px rgb(37 99 235 / 8%);
   text-align: left;
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  animation: card-enter 420ms ease both;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .film-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgb(34 24 54 / 13%);
+  transform: translateY(-6px);
+  border-color: #bfdbfe;
+  box-shadow: 0 14px 32px rgb(37 99 235 / 16%);
 }
+
+.film-card:nth-child(2) { animation-delay: 70ms; }
+.film-card:nth-child(3) { animation-delay: 140ms; }
+.film-card:nth-child(4) { animation-delay: 210ms; }
+.film-card:nth-child(5) { animation-delay: 280ms; }
+.film-card:nth-child(6) { animation-delay: 350ms; }
 
 .film-card-link {
   display: block;
@@ -69,8 +84,14 @@
   aspect-ratio: 2 / 3;
   object-fit: cover;
   object-position: center;
-  border-radius: 8px;
+  border-radius: 10px;
   background: #eeeaf4;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.film-card:hover .film-poster {
+  transform: scale(1.025);
+  filter: saturate(1.08);
 }
 
 .film-card-content {
@@ -107,34 +128,41 @@
 .film-card-actions button,
 .home-btn {
   border: 0;
-  border-radius: 7px;
-  padding: 9px 12px;
+  border-radius: 9px;
+  padding: 10px 13px;
   font: inherit;
   font-size: 14px;
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition: 180ms ease;
 }
 
 .favorite-button,
 .home-btn {
   display: inline-block;
   text-decoration: none;
-  background: #7542c8;
+  background: var(--theme-primary);
   color: #fff;
 }
 
 .edit-button {
-  background: #e8e1f4;
+  background: var(--theme-primary-light);
   color: #473d55;
 }
 
 .favorite-button:hover,
 .home-btn:hover {
-  background: #6031ae;
+  background: var(--theme-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgb(37 99 235 / 22%);
+}
+
+.film-card-actions button:active,
+.home-btn:active {
+  transform: translateY(0) scale(0.97);
 }
 
 .edit-button:hover {
-  background: #dcd1ed;
+  background: #bfdbfe;
 }
 
 .delete-button {
@@ -153,8 +181,8 @@
   margin: 4px 16px 8px;
   padding: 8px 12px;
   border-radius: 7px;
-  background: #f0eafa;
-  color: #7542c8;
+  background: var(--theme-primary-soft);
+  color: var(--theme-primary);
   font-size: 14px;
   font-weight: bold;
   text-decoration: none;
@@ -171,7 +199,7 @@
 }
 
 .video-link:hover {
-  background: #7542c8;
+  background: var(--theme-primary);
   color: #fff;
 }
 
@@ -181,15 +209,17 @@
   align-items: flex-start;
   background: #fff;
   border: 1px solid #e8e3f0;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 24px;
   text-align: left;
+  box-shadow: 0 10px 30px rgb(37 99 235 / 8%);
+  animation: card-enter 420ms ease both;
 }
 
 .film-detail-poster {
   width: 280px;
   max-width: 100%;
-  border-radius: 10px;
+  border-radius: 12px;
   object-fit: cover;
 }
 
@@ -222,7 +252,7 @@
 .back-link {
   display: inline-block;
   margin-top: 8px;
-  color: #7542c8;
+  color: var(--theme-primary);
   text-decoration: none;
   font-weight: bold;
 }
@@ -241,6 +271,17 @@
 .not-found p {
   margin: 12px 0 24px;
   color: #625c6b;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 600px) {

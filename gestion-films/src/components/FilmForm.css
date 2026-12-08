@@ -58,7 +58,7 @@
 
 .film-form-submit {
   flex: 1;
-  background-color: #7542c8;
+  background-color: var(--theme-primary);
   color: #ffffff;
   border: none;
   border-radius: 6px;
@@ -69,7 +69,7 @@
 }
 
 .film-form-submit:hover {
-  background-color: #6031ae;
+  background-color: var(--theme-primary-dark);
 }
 
 .film-form-cancel {
