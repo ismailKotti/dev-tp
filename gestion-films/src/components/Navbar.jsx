@@ -1,14 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
-import { utiliserFavoris } from '../context/FavoritesContext'
-import { utiliserFilms } from '../context/FilmsContext'
 import './Navbar.css'
 
-function Navbar() {
-  const { films } = utiliserFilms()
-  const { estFavori } = utiliserFavoris()
-
-  const nombreFavoris = films.filter((film) => estFavori(film.id)).length
-
+function Navbar({ nombreFavoris = 0 }) {
   return (
     <nav className="navbar">
       <ul className="navbar-links">

@@ -109,7 +109,9 @@ function App() {
 
   return (
     <div>
-      <Navbar />
+      <Navbar
+        nombreFavoris={films.filter((film) => film.favorite).length}
+      />
 
       <main className="app-main">
         <Routes>
