@@ -33,6 +33,22 @@
   color: #ffffff;
 }
 
+.navbar-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 12px;
+  background-color: #863bff;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.navbar-links a.active .navbar-badge {
+  background-color: #ffffff;
+  color: #863bff;
+}
+
 .navbar-logo {
   display: flex;
   align-items: center;
