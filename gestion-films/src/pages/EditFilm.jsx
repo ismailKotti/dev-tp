@@ -11,7 +11,7 @@ function EditFilm({ films, onEditFilm }) {
     return (
       <section className="film-not-found">
         <h1>Film introuvable</h1>
-        <p>Ce film n&apos;existe pas ou a été supprimé.</p>
+        <p>Ce film n existe pas ou a été supprimé.</p>
         <Link className="home-btn" to="/films">
           Retour à la liste des films
         </Link>

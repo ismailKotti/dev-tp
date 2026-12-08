@@ -4,9 +4,9 @@ function NotFound() {
   return (
     <section className="not-found">
       <h1>404 - Page introuvable</h1>
-      <p>Oups ! La page que vous recherchez n&apos;existe pas.</p>
+      <p>Oups ! La page que vous recherchez n existe pas.</p>
       <Link className="home-btn" to="/">
-        Retour à l&apos;accueil
+        Retour à l accueil
       </Link>
     </section>
   )
